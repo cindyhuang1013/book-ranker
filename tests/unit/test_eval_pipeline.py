@@ -19,6 +19,7 @@ def rec():
     docs = book_docs()
     return Recommender(
         vectorstore=FakeVectorStore(docs), bm25=fake_bm25(docs), cfg=TEST_CFG,
+        categories=["All"],
         cross_encoder=CrossEncoderScorer("fake", model=WordOverlapCrossEncoder()),
     )
 
