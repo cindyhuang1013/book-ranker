@@ -51,7 +51,23 @@ make data                       # clean + enrich -> parquet
 make index                      # build search indexes
 make serve                      # open http://localhost:8000
 ```
- 
+
+
+### Docker
+
+```bash
+docker build -t book-ranker .
+docker run -p 8000:8000 \
+  -v "$(pwd)/data/processed:/app/data/processed:ro" \
+  -v "$(pwd)/data/index:/app/data/index" \
+  -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
+  book-ranker
+```
+
+The image contains the code and models only. Run `make data` and `make index` first,
+then mount the results.
+
+
 ## Evaluation
  
 There's no ready-made answer key for "find me a book like this", so I built one:
