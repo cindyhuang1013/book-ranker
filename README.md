@@ -1,12 +1,32 @@
 # Book Ranker
- 
+
 Describe a book, find it.
- 
-A book search engine over 30,000 Goodreads books. You type what you want to read
-("a cozy mystery in a small village with an elderly detective"), and it returns
-the best-matching books, ranked.
- 
-It runs entirely on your machine: no API keys, no cost.
+
+A semantic book search engine with retrieval-augmented explanations. Describe what you
+want to read ("a cozy mystery in a small village with an elderly detective") and it returns
+the 10 best-matching books, plus an optional LLM explanation grounded in the results.
+
+The catalog is built from ~2.3M Goodreads records ([UCSD Book Graph](https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html)),
+cleaned, de-duplicated and filtered to 30K widely-read English books. Everything runs
+locally (sentence-transformers + Ollama): no API keys, no cost.
+
+## Highlights
+
+- **Two-stage retrieval:** BM25 + bi-encoder fused with RRF, then cross-encoder reranking.
+  Hybrid recall lifts Recall@100 from 0.66 to 0.95.
+- **RAG explanations:** a local LLM explains the top results using only their descriptions.
+- **LLM-built eval set:** 150 generated queries, pooled candidates graded 0–3 by an LLM judge,
+  split into dev and test.
+- **Evidence-based tuning:** popularity and tone boosts helped on dev but hurt on test,
+  so they were turned off.
+- **CI/CD quality gate:** lint, tests and an NDCG gate on every push; the Docker image is
+  published to GHCR only after all checks pass.
+
+## Data pipeline
+
+~2.3M raw records → English, ≥1,000 ratings, ≥25-word description, one edition per work
+→ top 30K by ratings → enriched with authors, shelf-based genres and emotion scores
+→ validated with pandera.
  
 ## How it works
  
