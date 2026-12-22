@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Ranker</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --ink: #1f1d1a;
+    --muted: #6b665e;
+    --line: #e4ded4;
+    --accent: #8a3b2b;
+    --accent-soft: #f3e6e1;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --surface: #201e1b;
+      --ink: #ece7df;
+      --muted: #a39d93;
+      --line: #34312c;
+      --accent: #e08a6f;
+      --accent-soft: #3a2a24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
+
+  header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: 2.2rem;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  header p { margin: 0 0 28px; color: var(--muted); }
+
+  form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .query-row { display: flex; gap: 10px; }
+  input[type="text"] {
+    flex: 1;
+    font: inherit;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  input[type="text"]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: wait; }
+
+  .options { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 14px; }
+  .options label { color: var(--muted); font-size: 0.92rem; display: flex; gap: 8px; align-items: center; }
+  select {
+    font: inherit;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .examples { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button {
+    font-weight: 400;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    border-radius: 999px;
+  }
+
+  .status { margin: 28px 0 12px; color: var(--muted); min-height: 1.5em; }
+  .status.error { color: #c0392b; }
+
+  .explanation {
+    display: none;
+    white-space: pre-wrap;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .explanation.show { display: block; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .cover {
+    aspect-ratio: 2 / 3;
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .cover .fallback {
+    padding: 16px;
+    text-align: center;
+    font-family: Georgia, serif;
+    color: var(--muted);
+  }
+  .rank {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .title { font-weight: 600; line-height: 1.3; }
+  .authors { color: var(--muted); font-size: 0.88rem; }
+  .footer {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .tag {
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .score { color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+  footer.page { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+  footer.page a { color: var(--accent); }
+
+  @media (max-width: 560px) {
+    .query-row { flex-direction: column; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Book Ranker</h1>
+    <p>Describe the book you want. Hybrid retrieval finds candidates, a cross-encoder ranks them.</p>
+  </header>
+
+  <form id="search-form">
+    <div class="query-row">
+      <input id="query" type="text" autocomplete="off" required
+             placeholder="e.g. a cozy mystery in a small village with a clever elderly detective">
+      <button id="submit" type="submit">Search</button>
+    </div>
+    <div class="options">
+      <label>Category <select id="category"><option>All</option></select></label>
+      <label>Tone <select id="tone"><option>All</option></select></label>
+      <label>Results
+        <select id="k">
+          <option>5</option><option selected>10</option><option>20</option>
+        </select>
+      </label>
+      <label><input id="explain" type="checkbox"> Explain the picks</label>
+    </div>
+    <div class="examples" id="examples"></div>
+  </form>
+
+  <div class="status" id="status"></div>
+  <div class="explanation" id="explanation"></div>
+  <div class="grid" id="results"></div>
+
+  <footer class="page">
+    API docs at <a href="/docs">/docs</a>. Data: UCSD Book Graph (Goodreads), academic use only.
+  </footer>
+</main>
+
+<script>
+  const EXAMPLES = [
+    "a heartbreaking story about a soldier's letters home",
+    "funny fantasy with dragons and clumsy wizards",
+    "Tolkien",
+    "a tense thriller about a lawyer protecting a child witness",
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  function setStatus(text, isError = false) {
+    $("status").textContent = text;
+    $("status").classList.toggle("error", isError);
+  }
+
+  function fillSelect(select, values) {
+    select.replaceChildren(...values.map((v) => new Option(v, v)));
+  }
+
+  async function loadOptions() {
+    try {
+      const res = await fetch("/options");
+      if (!res.ok) throw new Error(res.status);
+      const { categories, tones } = await res.json();
+      fillSelect($("category"), categories);
+      fillSelect($("tone"), tones);
+    } catch {
+      setStatus("Could not load categories. Is the API running?", true);
+    }
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;  // textContent: never inject HTML from data
+    return node;
+  }
+
+  function renderBook(book, rank) {
+    const card = el("article", "card");
+
+    const cover = el("div", "cover");
+    if (book.thumbnail) {
+      const img = el("img");
+      img.src = book.thumbnail;
+      img.alt = book.title;
+      img.loading = "lazy";
+      img.onerror = () => img.replaceWith(el("div", "fallback", book.title));
+      cover.append(img);
+    } else {
+      cover.append(el("div", "fallback", book.title));
+    }
+    cover.append(el("span", "rank", `#${rank}`));
+
+    const meta = el("div", "meta");
+    meta.append(el("div", "title", book.title));
+    meta.append(el("div", "authors", book.authors.replaceAll(";", ", ")));
+    const footer = el("div", "footer");
+    const tag = el("span", "tag", book.category || "Other");
+    tag.title = book.category || "Other";
+    footer.append(tag);
+    if (book.score !== null && book.score !== undefined) {
+      footer.append(el("span", "score", book.score.toFixed(2)));
+    }
+    meta.append(footer);
+
+    card.append(cover, meta);
+    return card;
+  }
+
+  async function search(event) {
+    event?.preventDefault();
+    const query = $("query").value.trim();
+    if (!query) return;
+
+    const explain = $("explain").checked;
+    $("submit").disabled = true;
+    $("results").replaceChildren();
+    $("explanation").classList.remove("show");
+    setStatus(explain ? "Searching and writing explanations…" : "Searching…");
+
+    const started = performance.now();
+    try {
+      const res = await fetch("/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query,
+          category: $("category").value,
+          tone: $("tone").value,
+          k: Number($("k").value),
+          explain,
+        }),
+      });
+      if (!res.ok) throw new Error(`Server returned ${res.status}`);
+      const data = await res.json();
+
+      const ms = Math.round(performance.now() - started);
+      setStatus(data.results.length
+        ? `${data.results.length} books · ${ms} ms`
+        : "No books found. Try another description or category “All”.");
+
+      if (data.explanation) {
+        $("explanation").textContent = data.explanation;
+        $("explanation").classList.add("show");
+      }
+      $("results").replaceChildren(...data.results.map((b, i) => renderBook(b, i + 1)));
+    } catch (err) {
+      setStatus(`Search failed: ${err.message}`, true);
+    } finally {
+      $("submit").disabled = false;
+    }
+  }
+
+  for (const text of EXAMPLES) {
+    const chip = el("button", "", text);
+    chip.type = "button";
+    chip.onclick = () => { $("query").value = text; search(); };
+    $("examples").append(chip);
+  }
+
+  $("search-form").addEventListener("submit", search);
+  loadOptions();
+</script>
+</body>
+</html>

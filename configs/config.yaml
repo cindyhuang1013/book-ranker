@@ -1,0 +1,76 @@
+data:
+  # UCSD Book Graph (Goodreads)
+  base_url: https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads
+  raw_dir: data/raw
+  files:
+    books: goodreads_books.json.gz              
+    authors: goodreads_book_authors.json.gz
+    genres: goodreads_book_genres_initial.json.gz
+    reviews: goodreads_reviews_dedup.json.gz     # About 5 GB. Only downloaded when emotion_source is reviews.
+  min_ratings: 1000
+  min_description_words: 25
+  max_books: 30000
+  processed_path: data/processed/books_enriched.parquet
+
+features:
+  genre_specific_ratio: 0.3        
+  emotion_model: j-hartmann/emotion-english-distilroberta-base
+  emotion_source: description      # description | reviews (richer signals, but requires a 5 GB download and more processing time)
+  reviews_per_book: 5
+  review_max_chars: 1000
+
+retrieval:      
+  embedding_model: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: " # only for queries
+  index_dir: data/index/chroma
+  collection: books
+  bm25_path: data/index/bm25.pkl
+  dense_top_k: 100
+  bm25_top_k: 100
+  rrf_k: 60                          # Rank constant in the Reciprocal Rank Fusion (RRF) formula
+
+ranking:          
+  cross_encoder_model: cross-encoder/ms-marco-MiniLM-L6-v2
+  rerank_top_n: 150                  # Number of candidates to rerank after RRF. More candidates can improve ranking at a latency cost.
+  ce_max_chars: 1000
+  ce_batch_size: 32
+  final_top_k: 10
+
+scoring:
+  w_pop: 0.5
+  w_tone: 0.0
+
+explain:
+  llm_model: llama3.2 
+  ollama_base_url: http://localhost:11434
+  num_ctx: 8192 
+  temperature: 0.0
+  max_chars: 450
+
+
+eval_set:
+  n_queries: 150               
+  dev_fraction: 0.5                  # Tune weights on the dev set and report results on the test set.
+  pool_depth: 20                     # Pool the top 20 books from each method for LLM grading.
+  judge_batch: 20
+  llm_model: llama3.1:8b
+  ollama_base_url: http://localhost:11434
+  num_ctx: 8192
+  max_retries: 2 
+  seed: 42
+  queries_path: eval/queries.csv
+  qrels_path: eval/qrels.csv
+  progress_path: data/interim/eval_set_progress.jsonl
+
+eval:
+  k: 10                               # Set the ranking cutoffs (e.g. NDCG@10) 
+  recall_k: 100
+  results_path: eval/results.json
+  baseline_path: eval/baseline.json
+
+# The CI evaluation gate checks that the primary method's test-set score
+# stays within the allowed drop from the baseline.
+gate:
+  method: hybrid+ce+boost
+  metric: ndcg@10
+  max_drop: 0.01

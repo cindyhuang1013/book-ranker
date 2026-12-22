@@ -1,0 +1,45 @@
+{
+  "config_hash": "a34cd02faea7",
+  "sets": {
+    "test": {
+      "n_queries": 75,
+      "methods": {
+        "bm25": {
+          "ndcg@10": 0.4783,
+          "mrr": 0.7983,
+          "recall@100": 0.6555,
+          "seed_mrr": 0.3317,
+          "p95_ms": null
+        },
+        "dense": {
+          "ndcg@10": 0.5044,
+          "mrr": 0.838,
+          "recall@100": 0.6412,
+          "seed_mrr": 0.2788,
+          "p95_ms": null
+        },
+        "hybrid_rrf": {
+          "ndcg@10": 0.5707,
+          "mrr": 0.9039,
+          "recall@100": 0.9516,
+          "seed_mrr": 0.3678,
+          "p95_ms": 249.2
+        },
+        "hybrid+ce": {
+          "ndcg@10": 0.5974,
+          "mrr": 0.895,
+          "recall@100": 0.8926,
+          "seed_mrr": 0.4528,
+          "p95_ms": 790.5
+        },
+        "hybrid+ce+boost": {
+          "ndcg@10": 0.5604,
+          "mrr": 0.906,
+          "recall@100": 0.8808,
+          "seed_mrr": 0.428,
+          "p95_ms": 790.5
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+qid,query,tone,seed_book_id,split
+q0000,"a historical adventure about a strong-willed young woman on the run, with sea battles and hidden treasure",Surprising,6024712,test
+q0001,"a romantic comedy about a girl pursuing her rival in the competitive world of performing arts, set in Tokyo",Happy,2425355,dev
+q0002,"a devastating natural disaster in a rural English setting with a creeping, supernatural fog",Suspenseful,397860,dev
+q0003,a heartwarming children's story about young girls experiencing independence and adventure in a small 19th century American town,Happy,42486,dev
+q0004,a collection of classic poems from Wales with themes of mortality and the human experience,All,367802,dev
+q0005,"a paranormal romance between a warrior and a woman with a mysterious past, set in modern Las Vegas with a supernatural prophecy looming",Suspenseful,12077553,test
+q0006,a young adult romance between a mortal and an immortal faerie queen in a world of faerie politics and magic,All,5152561,test
+q0007,a comedic memoir by a young comedian with humorous and embarrassing stories about growing up and family,Happy,7775841,test
+q0008,a collection of poignant American short stories about everyday people's struggles and quiet moments of human connection,Sad,11437,test
+q0009,memoir of teaching English in a closed North Korean university under Kim Jong-il's regime with a glimpse into its oppressive culture,Sad,20685373,dev
+q0010,classic poetry about a legendary king's quest for chivalry and honor in a mythical land,All,393636,test
+q0011,a humorous coming of age story about an awkward middle school boy navigating friendships and growing pains,Happy,389627,test
+q0012,"a lighthearted fantasy about a young person with magical abilities, transforming into royal lookalikes, humorous misadventures included",Happy,6506483,test
+q0013,a thought-provoking children's story about a young girl learning philosophy through a series of puzzling and fantastical experiences,Surprising,10959,test
+q0014,action-packed supernatural battle in a Japanese town with a deadly tournament between Soul Reapers and Quincy,Suspenseful,271263,dev
+q0015,"a futuristic sci-fi adventure set in a virtual world where hackers and warriors clash in a high-tech, dystopian America",Surprising,830,test
+q0016,practical advice for living within means and prioritizing personal values in a time of financial uncertainty,All,78428,dev
+q0018,"a heart-wrenching exploration of three women's struggles with marriage, motherhood, and identity, set against the backdrop of a disillusioned universe",Sad,141421,dev
+q0019,"a young woman's journey to healing and second chances at a new college, with a complicated romance",All,17279511,dev
+q0020,"a dark fantasy adventure about female fairy tale characters in a gritty, humorous world",Surprising,13536522,test
+q0021,"a romance about second chances, small towns, and complicated pasts in the southern US",Happy,13167062,test
+q0022,"a coming-of-age story about a group of online gamers finding friendship and community in a humorous, lighthearted tone",Happy,8693600,dev
+q0023,"a romance with a woman in hiding from a violent past, set in the mountains of Pennsylvania with a handsome local detective",Suspenseful,20489824,test
+q0024,A lighthearted romance with a strong female lead and a brooding Hollywood star in a picturesque mountain setting,Happy,17878717,test
+q0025,"a suspenseful story about a charismatic leader and a loyal teenager questioning their perfect, isolated community",Suspenseful,15752340,test
+q0026,"poems that blend everyday life with deeper meanings and emotions, often with a touch of irony or transformation",Happy,676,dev
+q0027,"a romance between a bad boy and a girl from a more respectable family, with a complicated love interest",Happy,18392495,test
+q0028,"short, poignant stories about everyday American life and relationships, often with a touch of sadness and introspection",Sad,11437,test
+q0029,"a fantasy romance with a powerful warrior, a mysterious woman with prophetic dreams, and a battle between good and evil in a supernatural world",All,12077553,test
+q0030,post-apocalyptic survival story with a group of struggling survivors facing constant danger and high stakes,Suspenseful,6145711,test
+q0031,"A Japanese pop idol rises to fame, but is overshadowed by his beautiful and determined understudy",Surprising,2425355,dev
+q0032,a historical account of an enslaved African woman's struggle for freedom and self-discovery in multiple continents,Sad,875441,dev
+q0033,a story about a young boy's determination and patience as he plants and tends to a single seed,Happy,857418,dev
+q0034,"a dark, epic fantasy with a global vampire crisis, ancient powers, and a charismatic rebel leader",Suspenseful,21412673,test
+q0035,alien invasion story with a mysterious amnesiac and a young hero in a California coastal city with a hint of danger and adventure,Suspenseful,15752308,dev
+q0036,a heartwarming family drama set in a southern coastal town during a summer of self-discovery and relationships,Happy,18775360,test
+q0037,"a comedic, action-packed adventure at sea with a young hero and his crew of eccentric pirate friends",Happy,364950,dev
+q0038,funny tale about a young boy outsmarting fierce tigers in a colorful and exciting adventure,Happy,146665,test
+q0039,"a dark, high-fantasy story with a powerful female leader, ancient conspiracies, and supernatural threats in a war-torn city",Suspenseful,400900,dev
+q0040,"a realistic coming-of-age story set in a short week with themes of love, friendship, and self-discovery in a high school setting.",All,2085319,dev
+q0041,"A wealthy family member's murder in a Southern city, with a young prosecutor's integrity and career on the line.",All,30347,dev
+q0042,notorious murder cases from the past with intriguing theories and doubts about justice,Surprising,94340,dev
+q0043,action-packed fantasy adventure about a rebellion within a mysterious spiritual society with a heroic young protagonist facing danger,Suspenseful,13731,dev
+q0044,a young girl from Earth befriends a mischievous young unicorn in a magical land filled with mythical creatures,Happy,114701,test
+q0045,a disappearance mystery in a rural Australian setting with a group of young women on a picnic gone wrong,Surprising,791345,test
+q0046,erotic romance with a strong-willed dominant woman and multiple complicated relationships in a world of wealth and power,Surprising,15704485,test
+q0047,"a dark and twisted story about the wealthy elite, set in a prestigious private school, with a morally ambiguous protagonist",Suspenseful,2875036,test
+q0048,"a mysterious, unexplained disaster in a rural English village with a supernatural, creeping fog that spreads chaos and terror",Suspenseful,397860,test
+q0049,a classic romance about 11th century Japanese court life with a focus on aristocratic culture,All,7042,test
+q0050,"A behind-the-scenes look at a classic film adaptation of a beloved English novel, with witty and insightful commentary",Happy,37557,dev
+q0051,"collection of classic, influential poems from a well-known Welsh poet with a focus on mortality and the human experience",All,367802,test
+q0052,a memoir about a young doctor facing terminal illness and grappling with what makes life meaningful in the face of mortality,Sad,25899336,dev
+q0053,a heartwarming children's story about young friends exploring a charming small town and helping someone new feel at home.,All,42486,dev
+q0054,a forbidden romance between a tough high school athlete and a pristine perfectionist in a competitive high school setting,Surprising,13380138,dev
+q0055,a historical novel set in 18th century Japan about a young outsider navigating cultural differences and corruption,Surprising,7141642,test
+q0056,"a dark dystopian graphic novel mystery with a forgotten hero from the past, set in a surveillance state",Suspenseful,105720,test
+q0057,"a dark fantasy with a troubled protagonist, magic, and a high stakes mission to stop a rogue sorcerer",Suspenseful,6295541,test
+q0058,animal fantasy series about orphaned young bears from different species on a perilous journey together,Surprising,2257949,test
+q0059,a coming-of-age memoir with humorous stories about awkward teenage experiences and family relationships,Happy,7775841,test
+q0060,a family reunion romance with a woman overcoming a tragic past and finding new love with three brothers in a small town,Happy,13060819,test
+q0061,"A coming-of-age story about a teenage girl struggling with body image and self-acceptance, with a touch of supernatural humor.",All,9615347,dev
+q0062,a coming-of-age story about estranged family members with dark pasts and a shocking revelation about a family member's true identity,Surprising,23506,dev
+q0063,"a dark fantasy graphic novel with alchemy, action, and complex moral themes in a steampunk world.",All,871,test
+q0064,a philosophical critique of capitalism and modern society with radical ideas on social change and individual freedom,Surprising,118316,dev
+q0065,"a teenage girl with paranormal powers battles against evil forces in a dark, suspenseful fantasy world",All,20887481,dev
+q0066,self-help book about breaking free from unhealthy relationships with checklists and self-tests to promote personal growth,All,720298,dev
+q0067,"a collection of poems by a US poet laureate with a mix of everyday life and deep, lyrical themes",All,15798111,dev
+q0068,a literary novel that explores the complexities of love and human relationships in a series of poignant and humorous vignettes,All,119290,dev
+q0069,"exposé of unequal public education in the US, with a strong critical tone and emotional impact",Angry,25078,test
+q0070,a humorous poem about a grumpy teacher and a mischievous cat with a unique voice,Happy,2930911,dev
+q0071,a young woman with a rare healing ability must flee her abusive home for a new life with a mysterious protector,Suspenseful,10822395,test
+q0072,"a coming-of-age story set in rural Alaska in the 1970s, exploring themes of identity, isolation, and resilience, with a touch of danger and longing.",Suspenseful,19370304,test
+q0073,a self-help book that uses physics and psychology to distinguish fact from fiction and resolve life's biggest questions,All,19795,dev
+q0074,"an epic fantasy set in ancient India with a battle between good and evil, brutal fighting, and a hero's sacrifice",Suspenseful,12820793,test
+q0075,a fast-paced thriller about a federal task force hunting a vengeful terrorist with a personal connection to the US,Suspenseful,33808,dev
+q0076,"a romance between a handsome young man and a shy, intelligent woman with a disability, set on a peaceful island",All,65769,dev
+q0077,a coming-of-age story set in postcolonial Africa exploring the struggles of women and cultural identity with a strong female perspective,Sad,158674,dev
+q0078,"a young orphan girl navigates love, friendship, and growing up as a new teacher in a quaint rural Canadian community",All,77390,test
+q0079,"a humorous, satirical nonfiction book that's a follow-up to a previous work, with a conversational tone",Happy,3119451,dev
+q0080,a humorous and poignant exploration of life in a small Welsh coastal town on a single day,Happy,763508,test
+q0081,"a poignant and thought-provoking novel about the immigrant experience, class struggle, and the American Dream's dark side, set in 2000s New York City",Sad,26025588,test
+q0082,"a young witch navigating dark relationships, small-town secrets, and supernatural threats, with a hint of teenage angst",Suspenseful,7605246,dev
+q0083,"a gritty, dark thriller about a former garbage man turned hitman in a dystopian, war-torn New York City",Suspenseful,17834909,dev
+q0084,"a medical thriller about corruption and deceit in a small, idyllic Vermont town with a dark twist",Suspenseful,308274,dev
+q0085,"a dark and intense romance between a vampire and a human, set in a modern American city with a violent underworld",Suspenseful,42900,test
+q0086,poems by a young Romantic poet with a focus on the human spirit and personal struggles,All,1134254,dev
+q0087,"humorous children's story about a girl and a prehistoric dinosaur with a twisty, unpredictable ending",Surprising,7309806,test
+q0088,"A dark urban fantasy about a powerful witch struggling with her mixed heritage and a deadly, hallucinogenic street drug in a magical world",Suspenseful,15816410,dev
+q0089,a haunting historical romance set in the rugged Appalachian Mountains with a mysterious stranger and a young woman with a troubled past,Sad,11807189,dev
+q0090,"a humorous nonfiction book about marriage, family life, and domestic humor with a lighthearted tone",Happy,432283,test
+q0091,a romance novel about a strong-willed American woman who falls for a British royal with a complicated family life,All,22875451,dev
+q0092,"a futuristic mystery with a robot protagonist, set in a city with a dark underbelly and a conspiracy",Suspenseful,1265289,dev
+q0093,"a romance about a woman with a troubled past finding love in a picturesque, rural setting with a focus on family and heritage",All,16074553,test
+q0094,a young adult romance between a mortal and an immortal faerie queen set in a world of magic and danger,Suspenseful,5152561,test
+q0095,a quirky murder mystery in a quaint English village with dark secrets and a clever amateur sleuth,Surprising,25176,dev
+q0096,"a gentle, poetic story about a child giving a thoughtful gift to the moon on its birthday",Happy,887198,test
+q0097,"a young cat's coming-of-age adventure in a gritty, mystical city with a hint of ancient magic",Surprising,52862,dev
+q0098,"raw, unflinching poetry about everyday life and its darker aspects, written in a gritty, conversational style",Surprising,23534,test
+q0099,"a wild, over-the-top romance about a famous singer and her brooding bodyguard on a passionate and intense vacation getaway",Surprising,8419432,test
+q0100,a mystery adventure in a mouse-sized college with a young journalist and her students,All,5968115,dev
+q0101,"a dark coming-of-age story about a teenage boy in a mysterious, supernatural world filled with strange creatures and danger",Surprising,5739076,dev
+q0102,"A forbidden romance between a lone shifter and a pack member, with a slow-burning passion and underlying danger.",All,33283628,test
+q0103,a comprehensive art book about the life and works of a famous Italian Renaissance master,All,1757416,dev
+q0104,"a young boy struggles to survive in the wilderness, facing his own mistakes and the challenges of nature",Suspenseful,141372,test
+q0105,a heartwarming coming-of-age story about a young girl's self-discovery and growth during a special year in her life,Happy,215014,test
+q0106,"American poetry from the 19th century exploring identity, politics, and the human experience with a focus on oratory and song",All,45286,dev
+q0107,cozy essays about family and food that celebrate the joy of connection and sharing meals with loved ones,Happy,16182601,dev
+q0108,a kid's adventure in 1920s Berlin with a mystery to solve and a group of quirky detectives to help,All,67270,test
+q0109,biographies of ancient Roman leaders with vivid anecdotes and wry observations about their personal lives,All,29022,test
+q0110,"friendships between Southern women navigating midlife, marriage, and identity in a humorous and relatable way",Happy,298538,test
+q0111,a rock star's redemption story about overcoming addiction and finding love in a small coastal town,Surprising,17285746,test
+q0112,"a post-apocalyptic story set in a city with a mysterious epidemic of widespread sight loss, where survival is a daily struggle",Suspenseful,2526,test
+q0113,"beautiful, intense love poems written in a 19th-century style with a deep emotional longing",Sad,154387,dev
+q0114,a young woman's life of deception and scams falls apart when love unexpectedly gets in the way,Surprising,1784966,dev
+q0115,a coming-of-age story set in a rich boarding school in the Pacific Northwest with a humorous tone,Happy,11861815,test
+q0116,a philosophical exploration of the nature of freedom and government in 18th century France with a critical analysis of inequality and democracy,All,12651,dev
+q0117,amateur comedy about teenagers in a performing arts college in a rural setting with a focus on friendship and romance,Happy,7799991,dev
+q0118,"a mysterious storm traps people in a small town with a supernatural, eerie atmosphere and a sense of impending doom",Suspenseful,813214,test
+q0119,a sci-fi adventure about a theme park with cloned prehistoric creatures and a group of scientists trapped on a remote island,Suspenseful,6424171,test
+q0120,self-help books on positive psychology that boost productivity and happiness at work,Happy,9484114,dev
+q0121,a father's twisted plan to resurrect his dead wife through his young daughter in a dark fantasy world,Suspenseful,9746384,dev
+q0122,a psychological thriller about a mysterious patient with a dark secret and a therapist who's drawn into his bizarre world,Suspenseful,10373933,test
+q0123,"a memoir about teaching in a isolated and secretive regime, with a glimpse into the daily lives of the ruling class's children",Sad,20685373,test
+q0124,"friendships between two young women in 1950s America, set by the ocean, with humor and heartbreak",All,1219954,test
+q0125,a suspenseful mystery about a family's summer outing to an amusement park that takes a dark and unexpected turn,Suspenseful,6678884,dev
+q0126,an ancient epic poem in classical Latin about a legendary Trojan hero's journey to Italy with a mix of war and mythology,All,12914,dev
+q0127,a second chance romance in a small coastal town with a rekindled passion and a complicated past,Happy,25165984,test
+q0128,a sweet and passionate romance between a young monk and a magical fox in feudal Japan,Happy,6307034,dev
+q0129,a suspenseful story about a woman who inherits a vintage children's bookstore and uncovers a decades-old literary mystery,Suspenseful,18667906,test
+q0130,"a quirky, humorous romance about a teenage girl navigating first love and her family's challenges in a relatable, coming-of-age story",Happy,8734467,test
+q0131,a romantic comedy about two identical sisters who switch lives and lifestyles for a thrilling adventure,All,564621,dev
+q0132,"a young woman's journey to break free from servitude and find love in a magical, enchanting, and suspenseful royal fantasy world",Surprising,3843654,dev
+q0133,a heart-wrenching young adult story about two teenagers facing mortality in a single day in modern-day New York City,Sad,33385229,dev
+q0134,a lighthearted coming-of-age story set in a charming Canadian island home with a strong sense of family tradition,Happy,101267,dev
+q0135,"A rocker facing mortality, estranged from family, tries to make amends before his time runs out",Sad,13586743,dev
+q0136,"a forbidden romance between a famous woman and a wealthy, mysterious man with a dark reputation",Surprising,23848461,dev
+q0137,"A humorous, satirical, and irreverent take on the 1992 US presidential election, with behind-the-scenes stories and dark observations.",All,18865,dev
+q0138,"quick and easy meal ideas for families with kids, including healthy and indulgent options",All,71805,dev
+q0139,"classic 20th century poetry with historical context and criticism, a deep dive into literary analysis",Surprising,34080,test
+q0140,"a family drama that explores the darker secrets people keep and the consequences of their exposure, with a mysterious disappearance as a catalyst",Suspenseful,18248415,test
+q0141,"a history of India's transition from colonialism to democracy, with a focus on the struggles and triumphs of its people",All,356824,dev
+q0142,"romantic suspense novel with a strong female firefighter and a sexy, protective FBI agent in a dark, intense setting.",All,8601706,test
+q0143,a thrilling young adult story with supernatural powers and hidden destinies waiting to be uncovered in a world of secret societies,Surprising,13583463,test
+q0144,"a romance between rival students in a prestigious, all-boys Japanese academy with a strict social hierarchy",Surprising,1786128,test
+q0145,"a young writer's journey to independence in 19th century New England, torn between love and ambition",All,7094421,dev
+q0146,"dark, whimsical stories about misunderstood children struggling to find love and acceptance in a cruel world",Sad,519112,dev
+q0147,a mischievous little brother causing chaos and mayhem in a household with a frazzled older sibling trying to get attention,Angry,37741,test
+q0148,effective study techniques with a focus on long-term retention and debunking common misconceptions about learning,All,18770267,test
+q0149,a comprehensive guide to nonfiction writing with practical advice for everyday writers,All,53343,dev
