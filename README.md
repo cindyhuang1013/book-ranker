@@ -19,7 +19,7 @@ locally (sentence-transformers + Ollama): no API keys, no cost.
 - **LLM-built eval set:** 149 generated queries, pooled candidates graded 0–3 by an LLM judge,
   split into dev (74) and test (75).
 - **Tuned on dev, reported on test:** a sweep over reranking depth showed that reranking
-  50 candidates beats 150 and cuts CPU reranking time by 66%.
+  50 candidates beats 150 and cuts end-to-end CPU p95 latency from 2.4 s to 1.1 s.
 - **CI/CD quality gate:** lint, tests and an NDCG gate on every push; the Docker image is
   published to GHCR only after all checks pass.
  
@@ -103,6 +103,9 @@ BOOK_RANKER_DEVICE=cpu make sweep  # pick reranking depth on dev (accuracy vs CP
 make tune                          # pick scoring weights on dev
 make eval                          # compare methods on test
 make baseline                      # save the results as the CI baseline
+ 
+BOOK_RANKER_DEVICE=cpu make serve  # then, in another terminal:
+python scripts/measure_latency.py  # end-to-end API latency on the test queries
 ```
  
 ### Results on the test split (75 queries)
@@ -112,11 +115,11 @@ make baseline                      # save the results as the CI baseline
 | Keyword (BM25) | 0.478 | 0.798 | 0.656 | 0.332 |
 | Vectors (bi-encoder, bge-small) | 0.504 | 0.838 | 0.641 | 0.279 |
 | Hybrid (RRF) | 0.571 | 0.904 | **0.952** | 0.368 |
-| Hybrid + cross-encoder | **0.630** | 0.906 | 0.881 | 0.456 |
-| **Hybrid + cross-encoder + popularity (final)** | 0.629 | **0.920** | 0.881 | **0.462** |
+| Hybrid + CE | **0.630** | 0.906 | 0.881 | 0.456 |
+| **Hybrid + CE + popularity (final)** | 0.629 | **0.920** | 0.881 | **0.462** |
  
-Final config: rerank the top 50 RRF candidates, 1,000 characters per book,
-`w_pop = 0.05`, `w_tone = 0`.
+CE = cross-encoder. Final config: rerank the top 50 RRF candidates, 1,000 characters
+per book, `w_pop = 0.05`, `w_tone = 0`.
  
 - **NDCG@10**: how good the top 10 is overall.
 - **MRR**: how high the first relevant book ranks.
@@ -136,13 +139,22 @@ How many RRF candidates should the cross-encoder rerank? Swept on **dev**, timed
  
 All rows use 1,000 characters per book. Shorter descriptions hurt, especially at 300 characters.
  
+End-to-end `POST /search` latency on CPU (HTTP + retrieval + reranking, no LLM explanation),
+75 test queries, measured with `scripts/measure_latency.py`:
+ 
+| Candidates reranked | p50 | p95 |
+|---|---|---|
+| 150 | 2,211 ms | 2,446 ms |
+| **50 (final)** | **954 ms** | **1,127 ms** |
+ 
 ### What the numbers show
  
 - **Hybrid retrieval is the biggest win.** Keyword and vector search each find about 65%
   of the relevant books in their top 100. Merged, they find 95%.
 - **Reranking 50 candidates beats 150.** On test, NDCG@10 rose from 0.597 to 0.630 with
-  Seed MRR unchanged, and CPU reranking time dropped by 66%. Lower-ranked RRF candidates
-  are mostly noise that the cross-encoder sometimes promotes by mistake.
+  Seed MRR unchanged, and end-to-end CPU p95 latency dropped from 2.4 s to 1.1 s.
+  Lower-ranked RRF candidates are mostly noise that the cross-encoder sometimes
+  promotes by mistake.
 - **Popularity is roughly neutral.** The weight chosen on dev (`w_pop = 0.05`) leaves
   NDCG@10 flat on test (−0.001) and slightly improves MRR (+0.014). Tone boosts did not
   help and are off.
