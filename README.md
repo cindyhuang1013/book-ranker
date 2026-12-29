@@ -13,12 +13,13 @@ locally (sentence-transformers + Ollama): no API keys, no cost.
 ## Highlights
  
 - **Two-stage retrieval:** BM25 + bi-encoder fused with RRF, then cross-encoder reranking.
-  Hybrid recall lifts Recall@100 from 0.66 to 0.95.
+  Hybrid recall lifts Recall@100 from 0.66 to 0.95, and reranking lifts NDCG@10 from 0.48
+  (BM25) to 0.63.
 - **RAG explanations:** a local LLM explains the top results using only their descriptions.
 - **LLM-built eval set:** 149 generated queries, pooled candidates graded 0–3 by an LLM judge,
   split into dev (74) and test (75).
-- **Evidence-based tuning:** popularity and tone boosts were tuned on dev and checked on test.
-  They made no meaningful difference, so the final system uses the cross-encoder alone.
+- **Tuned on dev, reported on test:** a sweep over reranking depth showed that reranking
+  50 candidates beats 150 and cuts CPU reranking time by 66%.
 - **CI/CD quality gate:** lint, tests and an NDCG gate on every push; the Docker image is
   published to GHCR only after all checks pass.
  
@@ -39,9 +40,9 @@ OFFLINE (build once)
  
 ONLINE (FastAPI, per query)
   query ─┬─ bi-encoder search → top 100 ─┐
-         └─ BM25 search ──────→ top 100 ─┴─ merge (RRF) → 150 candidates
+         └─ BM25 search ──────→ top 100 ─┴─ merge (RRF) → top 50 candidates
                                                    │
-                         cross-encoder (ms-marco-MiniLM) reranks
+                     cross-encoder (ms-marco-MiniLM) + small popularity boost
                                                    │
                                      top 10 → (optional) LLM explanation
  
@@ -53,8 +54,8 @@ CI/CD
 1. **Find candidates.** Two searches run in parallel. Keyword search is good at names
    ("Tolkien"); vector search is good at meaning ("a heartbreaking war story").
    Their results are merged.
-2. **Rank.** A cross-encoder reads the query and each candidate together and
-   scores how well they match.
+2. **Rank.** A cross-encoder reads the query and each of the top 50 candidates together
+   and scores how well they match. A small popularity boost breaks near-ties.
 3. **Explain (optional).** A local LLM writes why these books fit.
  
 ## Quickstart
@@ -97,39 +98,54 @@ There's no ready-made answer key for "find me a book like this", so I built one:
 - Split by query: **dev** for tuning, **test** for the numbers below.
  
 ```bash
-make eval-set     # build the eval set (slow: a few hours on a laptop)
-make tune         # pick scoring weights on dev
-make eval         # compare methods on test
-make baseline     # save the results as the CI baseline
+make eval-set                      # build the eval set (slow: a few hours on a laptop)
+BOOK_RANKER_DEVICE=cpu make sweep  # pick reranking depth on dev (accuracy vs CPU latency)
+make tune                          # pick scoring weights on dev
+make eval                          # compare methods on test
+make baseline                      # save the results as the CI baseline
 ```
  
-Results on the test split (75 queries):
+### Results on the test split (75 queries)
  
-| Method | NDCG@10 | MRR | Recall@100 | Seed MRR | p95 latency |
-|---|---|---|---|---|---|
-| Keyword (BM25) | 0.478 | 0.798 | 0.656 | 0.332 | – |
-| Vectors (bi-encoder, bge-small) | 0.504 | 0.838 | 0.641 | 0.279 | – |
-| Hybrid (RRF) | 0.571 | **0.904** | **0.952** | 0.368 | 268 ms |
-| **Hybrid + cross-encoder (final)** | **0.597** | 0.895 | 0.893 | 0.453 | 831 ms |
-| Hybrid + cross-encoder + boosts* | 0.595 | 0.895 | 0.892 | **0.456** | 831 ms |
+| Method | NDCG@10 | MRR | Recall@100 | Seed MRR |
+|---|---|---|---|---|
+| Keyword (BM25) | 0.478 | 0.798 | 0.656 | 0.332 |
+| Vectors (bi-encoder, bge-small) | 0.504 | 0.838 | 0.641 | 0.279 |
+| Hybrid (RRF) | 0.571 | 0.904 | **0.952** | 0.368 |
+| Hybrid + cross-encoder | **0.630** | 0.906 | 0.881 | 0.456 |
+| **Hybrid + cross-encoder + popularity (final)** | 0.629 | **0.920** | 0.881 | **0.462** |
  
-\* Popularity boost with the weight tuned on dev (`w_pop = 0.05`, `w_tone = 0`).
-Turned off in the final config.
+Final config: rerank the top 50 RRF candidates, 1,000 characters per book,
+`w_pop = 0.05`, `w_tone = 0`.
  
 - **NDCG@10**: how good the top 10 is overall.
 - **MRR**: how high the first relevant book ranks.
 - **Recall@100**: how many of the relevant books are found in the top 100.
 - **Seed MRR**: how high the book the query was written from ranks.
  
-**What the numbers show**
+### Choosing the reranking depth
+ 
+How many RRF candidates should the cross-encoder rerank? Swept on **dev**, timed on CPU:
+ 
+| Candidates reranked | NDCG@10 (dev) | Reranking p95 (CPU) |
+|---|---|---|
+| 25 | 0.554 | 365 ms |
+| **50** | **0.558** | **682 ms** |
+| 100 | 0.544 | 1,330 ms |
+| 150 | 0.545 | 1,998 ms |
+ 
+All rows use 1,000 characters per book. Shorter descriptions hurt, especially at 300 characters.
+ 
+### What the numbers show
  
 - **Hybrid retrieval is the biggest win.** Keyword and vector search each find about 65%
   of the relevant books in their top 100. Merged, they find 95%.
-- **The cross-encoder improves the ranking** (NDCG@10 +0.027, Seed MRR +0.085),
-  at a cost of about 0.5 s of latency.
-- **Popularity and tone boosts don't help.** The best weights on dev gained only +0.003
-  NDCG@10, and on test the result was flat (−0.002). A larger weight (`w_pop = 0.5`) cost
-  −0.037. The final config turns boosts off, and the CI gate checks the cross-encoder ranking.
+- **Reranking 50 candidates beats 150.** On test, NDCG@10 rose from 0.597 to 0.630 with
+  Seed MRR unchanged, and CPU reranking time dropped by 66%. Lower-ranked RRF candidates
+  are mostly noise that the cross-encoder sometimes promotes by mistake.
+- **Popularity is roughly neutral.** The weight chosen on dev (`w_pop = 0.05`) leaves
+  NDCG@10 flat on test (−0.001) and slightly improves MRR (+0.014). Tone boosts did not
+  help and are off.
  
 Labels come from a small local LLM, so they're noisy. Treat the numbers as a
 comparison between methods, not an absolute score.
@@ -139,6 +155,14 @@ comparison between methods, not an absolute score.
 Every push runs lint, unit tests, and an **eval gate**: the committed results must match
 the current config, and NDCG@10 must not drop more than 0.01 below the saved baseline.
 This catches changes that quietly make search worse.
+ 
+## Engineering note
+ 
+**NaN scores on CPU.** Recent transformers versions memory-map model weights. On macOS
+CPU, some of these tensors are misaligned and matrix multiplication returns NaN, so
+reranking silently fell back to RRF order. Weights are now copied into regular memory
+after loading, and the scorer raises an error if it ever sees NaN.
+`BOOK_RANKER_DEVICE=cpu` forces CPU, which is how the CPU numbers above were measured.
  
 ## Tech
  
@@ -154,5 +178,4 @@ for academic use only. Raw files are not included in this repo.
 - Mengting Wan, Rishabh Misra, Ndapa Nakashole, Julian McAuley. *Fine-Grained Spoiler Detection from Large-Scale Review Corpora.* ACL 2019.
  
 Inspired by [t-redactyl/llm-semantic-book-recommender](https://github.com/t-redactyl/llm-semantic-book-recommender).
- 
  

@@ -1,4 +1,4 @@
-.PHONY: install download data eval-queries index eval-set tune eval baseline gate serve test test-all lint
+.PHONY: install download data eval-queries index eval-set tune eval baseline gate serve test test-all lint sweep
 
 install:           
 	pip install -e ".[ml,dev]"
@@ -15,6 +15,9 @@ index:              ## Build the Chroma vector index and the BM25 index
 
 eval-set:           ## Use an LLM to generate evaluation queries and grade candidate books 
 	python -m book_ranker.eval.build_eval_set
+
+sweep:              ## Compare cross-encoder settings (accuracy vs latency) on dev
+	python -m book_ranker.eval.sweep_rerank
 
 tune:               ## Tune scoring weights on the development set. Remember to change params in config
 	python -m book_ranker.eval.tune

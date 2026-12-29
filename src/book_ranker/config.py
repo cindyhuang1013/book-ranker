@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -18,6 +19,10 @@ def resolve(rel_path: str) -> Path:
 
 
 def get_device() -> str:
+    # BOOK_RANKER_DEVICE=cpu forces CPU, e.g. to measure CPU latency on a Mac.
+    forced = os.environ.get("BOOK_RANKER_DEVICE")
+    if forced:
+        return forced
     import torch
     if torch.cuda.is_available():
         return "cuda"

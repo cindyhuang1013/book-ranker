@@ -31,13 +31,13 @@ retrieval:
 
 ranking:          
   cross_encoder_model: cross-encoder/ms-marco-MiniLM-L6-v2
-  rerank_top_n: 150                  # Number of candidates to rerank after RRF. More candidates can improve ranking at a latency cost.
+  rerank_top_n: 50                  # Number of candidates to rerank after RRF. More candidates can improve ranking at a latency cost.
   ce_max_chars: 1000
   ce_batch_size: 32
   final_top_k: 10
 
 scoring:
-  w_pop: 0.0
+  w_pop: 0.05
   w_tone: 0.0
 
 explain:
@@ -71,6 +71,6 @@ eval:
 # The CI evaluation gate checks that the primary method's test-set score
 # stays within the allowed drop from the baseline.
 gate:
-  method: hybrid+ce
+  method: hybrid+ce+boost
   metric: ndcg@10
   max_drop: 0.01
