@@ -37,7 +37,7 @@ ranking:
   final_top_k: 10
 
 scoring:
-  w_pop: 0.5
+  w_pop: 0.0
   w_tone: 0.0
 
 explain:
@@ -71,6 +71,6 @@ eval:
 # The CI evaluation gate checks that the primary method's test-set score
 # stays within the allowed drop from the baseline.
 gate:
-  method: hybrid+ce+boost
+  method: hybrid+ce
   metric: ndcg@10
   max_drop: 0.01

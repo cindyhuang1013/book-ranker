@@ -1,5 +1,5 @@
 {
-  "config_hash": "a34cd02faea7",
+  "config_hash": "4a5fa6a6fd7c",
   "sets": {
     "test": {
       "n_queries": 75,
@@ -23,21 +23,21 @@
           "mrr": 0.9039,
           "recall@100": 0.9516,
           "seed_mrr": 0.3678,
-          "p95_ms": 249.2
+          "p95_ms": 269.0
         },
         "hybrid+ce": {
           "ndcg@10": 0.5974,
           "mrr": 0.895,
           "recall@100": 0.8926,
           "seed_mrr": 0.4528,
-          "p95_ms": 790.5
+          "p95_ms": 812.0
         },
         "hybrid+ce+boost": {
-          "ndcg@10": 0.5604,
-          "mrr": 0.906,
-          "recall@100": 0.8808,
-          "seed_mrr": 0.428,
-          "p95_ms": 790.5
+          "ndcg@10": 0.5974,
+          "mrr": 0.895,
+          "recall@100": 0.8926,
+          "seed_mrr": 0.4528,
+          "p95_ms": 812.0
         }
       }
     }
